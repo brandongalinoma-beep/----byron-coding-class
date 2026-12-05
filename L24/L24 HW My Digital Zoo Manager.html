@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>L24 HW My Digital Zoo Manager</title>
+
+        <style>
+            body {
+                font-family:Arial, Helvetica, sans-serif;
+                background: aliceblue;
+                text-align: center;
+                padding: 30px;
+            }
+
+            h1 {
+                color: #94099e
+            }
+
+            #zoo {
+                border: 2px solid #94099e;
+                width: 300px;
+                margin: 16px auto;
+                padding: 12px;
+                border-radius: 10px;
+                background-color: white;
+            }
+
+            .cage {
+                border: 1px solid #94099e;
+                margin: 6px 0;
+                padding: 8px 12px;
+                border-radius: 6px;
+                text-align: left;
+            }
+
+            button {
+                background: #94099e;
+                color: white;
+                padding: 10px 24px;
+                border: none;
+                border-radius: 20px;
+                cursor: pointer;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>My Zoo</h1>
+        <p>Use Javascript and the DOM to add animals to each cage!</p>
+
+        <div id="zoo">
+            <div class="cage">cage 1: <span id="cage1"></span></div>
+            <div class="cage">cage 2: <span id="cage2"></span></div>
+            <div class="cage">cage 3: <span id="cage3"></span></div>
+            <div class="cage">cage 4: <span id="cage4"></span></div>
+            <div class="cage">cage 5: <span id="cage5"></span></div>
+            <div class="cage">cage 6: <span id="cage6"></span></div>
+            <div class="cage">cage 7: <span id="cage7"></span></div>
+            <div class="cage">Total Animals:<span id="total"></span></div>
+        </div>
+
+        <br>
+
+        <button onclick="openZoo()">Open the Zoo!</button>
+
+        <p id="zoo-status"></p>
+
+        <script>
+
+            function openZoo() {
+
+                /* Task 1: Add your first animal cage to cage 1 */
+                document.getElementById("cage1").innerHTML = "Lion";
+
+                /* Task 2: Add your second animal to cage 2 */
+                document.getElementById("cage2").innerHTML = "Elephant";
+
+                /* Task 3: Add your third animal to cage 3 */
+                document.getElementById("cage3").innerHTML = "Monkey";
+
+                /* Task 4: Add your fourth animal to cage 4 */
+                document.getElementById("cage4").innerHTML = "Zebra";
+
+                /* Task 5: Add your fifth animal to cage 5 */
+                document.getElementById("cage5").innerHTML = "Heyna";
+
+                /* Task 6: Add your sixth animal to cage 6 */
+                document.getElementById("cage6").innerHTML = "Cheetah";
+
+                /* Task 7: Add your seventh animal to cage 7 */
+                document.getElementById("cage7").innerHTML = "Jaguar";
+
+                /* Task 8: Show the total number of animals */
+                document.getElementById("total").innerHTML = "7";
+
+                /* Task 9: Change the zoo background colour */
+                document.getElementById("zoo").style.backgroundColor = "lightblue";
+
+                /* Task 10: Use the document object to show the page title */
+                document.getElementById("zoo-status").innerHTML = document.title + " is now open!";
+            }
+        </script>
+    </body>
+</html>
