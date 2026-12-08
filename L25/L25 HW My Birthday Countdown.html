@@ -6,9 +6,51 @@
         <title>L25 HW My Birthday Countdown</title>
     </head>
     <body>
-        <p>Congratulations for being invited to Byron's birthday party</p>
+        <!-- Days left until the Birthday Party -->
+        <h2 id="days-left">Calculating days left...</h2>
+        <p id="Countdown">Loading countdown...</p>
 
-        <!-- Days left until the Birthday Party-->
-         
+        <hr>
+
+        <script>
+            // --- DAYS LEFT & COUNTDOWN TIMER ---
+            // Set the target party date and time
+            const partyDate = new Date("January 11, 2027 18:00:00").getTime();
+
+            let timer;
+
+            function updateCountdown() {
+                const currentTime = new Date().getTime();
+                const timeRemaining = partyDate - currentTime;
+
+                // Check if the party has already started
+                if (timeRemaining <= 0) {
+                    document.getElementById("days-left").textContent = "It's party time!";
+                    document.getElementById("Countdown").textContent = "The birthday party has started!";
+                    clearInterval(timer);
+                    return;
+                }
+
+                // Convert milliseconds into days, hours, minutes and seconds
+                const days = Math.floor(timeRemaining / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((timeRemaining % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((timeRemaining % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((timeRemaining % (1000 * 60)) / 1000);
+
+                // Display how many days are left
+                document.getElementById("days-left").textContent =
+                    "There are " + days + " days left until the party!";
+
+                // Display the live ticking countdown
+                document.getElementById("Countdown").textContent =
+                    days + "d " + hours + "h " + minutes + "m " + seconds + "s";
+            }
+
+            // Run once immediately so there is no 1-second delay on load
+            updateCountdown();
+
+            // Update the countdown every 1 second (1000 milliseconds)
+            timer = setInterval(updateCountdown, 1000);
+        </script>
     </body>
 </html>
