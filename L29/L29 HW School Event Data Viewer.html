@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>L29 HW School Event Data Viewer</title>
+
+        <style>
+            body {
+                font-family: Arial, Helvetica, sans-serif;
+                background: #e8f5e9;
+                text-align: center;
+                padding: 30px;
+            }
+
+            h1 {
+                color: #1565c0;
+            }
+
+            button {
+                background: #1565c0;
+                color: white;
+                padding: 10px 25px;
+                border: none;
+                border-radius: 20px;
+                cursor: pointer;
+                margin: 5px;
+            }
+
+            div {
+                border: 1px solid #1565c0;
+                width: 280px;
+                margin: 6px auto;
+                padding: 8px 12px;
+                text-align: left;
+                border-radius: 6px;
+                background: white;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>My School Event Data Viewer</h1>
+
+        <button onclick="saveEvent()">Save Event</button>
+        <button onclick="startEvent()">Start Event</button>
+
+        <div>JSON Text: <span id="json-text"></span></div>
+        <div>Loaded Event: <span id="loaded-item"></span></div>
+        <div>Event Date: <span id="loaded-price"></span></div>
+        <div>Status: <span id="status"></span></div>
+        <div>Result: <span id="result"></span></div>
+
+        <script>
+            // JSON - the school event stored as a JavaScript object
+            let event = {
+                item: "School Sports Day",
+                price: "15th December",
+                shop: "School Playground"
+            };
+
+            // JSON.stringify() and JSON.parse()
+            function saveEvent() {
+                let jsonText = JSON.stringify(event);
+                let loadedEvent = JSON.parse(jsonText);
+
+                document.getElementById("json-text").innerHTML = jsonText;
+                document.getElementById("loaded-item").innerHTML = loadedEvent.item;
+                document.getElementById("loaded-price").innerHTML = loadedEvent.price;
+            }
+
+            // delay() - waits ms milliseconds
+            function delay(ms) {
+                return new Promise(function(resolve) {
+                    setTimeout(resolve, ms);
+                });
+            }
+
+            // async and await - track the school event step by step
+            async function startEvent() {
+                document.getElementById("result").innerHTML = "";
+
+                // setTimeout with a callback function - runs after 1 second
+                document.getElementById("status").innerHTML = "Preparing the school event!";
+
+                setTimeout(function() {
+                    document.getElementById("status").innerHTML = "Students are gathering...";
+                }, 1000);
+
+                // await - pause for 3 seconds
+                await delay(3000);
+                document.getElementById("status").innerHTML = "The school event has started!";
+
+                // await - pause for 2 seconds
+                await delay(2000);
+                document.getElementById("result").innerHTML = "The school event is now in progress!";
+            }
+        </script>
+    </body>
+</html>
