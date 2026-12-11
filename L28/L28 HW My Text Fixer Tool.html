@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>L28 My Text Fixer Tool</title>
+
+        <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+
+        <style>
+            body {
+                background: #e3f2fd;
+            }
+
+            h1, h3 {
+                color: #3949ab;
+            }
+
+            .box {
+                background: #f3e5f5;
+                color: #512da8;
+            }
+
+            .btn-warning {
+                background: #7986cb;
+                border-color: #7986cb;
+                color: white;
+            }
+
+            .btn-warning:hover {
+                background: #3949ab;
+                border-color: #3949ab;
+                color: white;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container py-4">
+            <h1 class="mb-1">My Text Fixer Tool</h1>
+            <p class="text-muted mb-4">
+                Convert text, check numbers, find and replace words!
+            </p>
+
+            <!-- String() and Number() -->
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h3 class="card-title">Convert Your Text</h3>
+
+                    <input id="numIn" class="form-control mb-2" placeholder="Type any number here try 42">
+
+                    <button class="btn btn-warning mr-2" onclick="toStr()">Turn into Text</button>
+
+                    <button class="btn btn-warning" onclick="toNum()">Turn into Number</button>
+
+                    <div id="convResult" class="box p-3 mt-3 rounded">
+                        Type something above then press a button!
+                    </div>
+                </div>
+            </div>
+
+            <!-- search() and replace() -->
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h3 class="card-title">Find and Replace Words</h3>
+
+                    <input id="findW" class="form-control mb-2" placeholder="Word to find try mistake">
+
+                    <input id="swapW" class="form-control mb-2" placeholder="Replace it with try correct">
+
+                    <button class="btn btn-warning mr-2" onclick="doSearch()">Find Word!</button>
+
+                    <button class="btn btn-warning" onclick="doReplace()">Replace Word!</button>
+                    
+                    <div id="srResult" class="box p-3 mt-3 rounded">
+                        Sentence: "I made a mistake in my homework."
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            var sen = "I made a mistake in my homework.";
+
+            function toStr() {
+                var v = document.getElementById("numIn").value;
+
+                document.getElementById("convResult").innerHTML = "String(" + v + ") = '" + String(v) + "' - now it is a: " + typeof String(v);
+            }
+
+            function toNum() {
+                var v = document.getElementById("numIn").value;
+
+                document.getElementById("convResult").innerHTML = "Number('" + v + "') = " + Number(v) + " - now it is a: " + typeof Number(v);
+            }
+
+            function doSearch() {
+                var w = document.getElementById("findW").value;
+                var p = sen.search(w);
+
+                document.getElementById("srResult").innerHTML = p === -1 ? "'" + w +"' was not found in the sentence - try another word!" : "Found '" + w + "' at position " + p + "!";
+            }
+
+            function doReplace() {
+                var w = document.getElementById("findW").value;
+
+                document.getElementById("srResult").innerHTML = "Corrected sentence: " + sen.replace(w, document.getElementById("swapW").value);
+            }
+        </script>
+    </body>
+</html>
